@@ -1,0 +1,14 @@
+{% extends 'portfolio_app/base_template.html'%}
+
+{% block content %}
+
+<h2>Delete Student</h2>
+<form method = "post">
+    {% csrf_token %}
+    <p>Are you sure you want to delete {{student.name}} ?</p>
+    {{ form }}
+    <input type = "submit" value = "Confirm">
+    <input type = "button" onclick = window.history.back() value = "Cancel">
+</form>
+
+{% endblock %}

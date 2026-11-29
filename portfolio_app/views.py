@@ -3,6 +3,7 @@ from django.views.generic import ListView
 from django.views.generic import DetailView
 from django.views.generic.edit import CreateView
 from django.views.generic.edit import UpdateView
+from django.views.generic.edit import DeleteView
 from django.urls import reverse_lazy
 from .models import Portfolio
 from .models import Project
@@ -49,5 +50,12 @@ class StudentUpdateView(UpdateView):
     model = Student
     fields = ['name', 'email', 'major']
     template_name = 'portfolio_app/student_update.html'
-    success_url = reverse_lazy('student-list')
+    # success_url = reverse_lazy('student-detail', kwargs = {'pk':Student.pk})
+    def get_success_url(self):
+        student_id = self.kwargs['pk']
+        return reverse_lazy('student-detail', kwargs={'pk':student_id})
     
+class StudentDeleteView(DeleteView):
+    model = Student
+    template_name = 'portfolio_app/student_delete.html'
+    success_url = reverse_lazy('student-list')
